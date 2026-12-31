@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第八单元 课文 · 动物世界 · 语文一年级下册 · 学习工作台</title>
+<style>:root{--bg:#eef4f9;--ink:#12263a;--ink2:#4a5f73;--line:#d8e3ee;--card:#ffffff;--accent:#0ea5e9;--accent2:#f59e0b;--accentD:#0b3a5e;--ok:#16a34a;--bad:#e11d48;--radius:18px;--font:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif}
+body[data-subject="chinese"]{--accent:#10b981;--accent2:#f59e0b;--accentD:#0b4d3e}
+body[data-subject="english"]{--accent:#6366f1;--accent2:#f97316;--accentD:#1e1b6b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#0a1f35,#123a5c);color:#fff;box-shadow:0 2px 14px rgba(10,31,53,.25)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.topbar .back{flex:none;font-size:14px;opacity:.85;padding:6px 10px;border:1px solid rgba(255,255,255,.25);border-radius:999px;white-space:nowrap}
+.topbar .back:hover{background:rgba(255,255,255,.12)}
+.tb-title{flex:1;min-width:0;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-progress{display:flex;align-items:center;gap:8px;flex:none}
+.tb-progress .bar{width:120px;height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.tb-progress .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#22d3ee,#fbbf24);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.tb-progress span{font-size:14px;font-weight:700;min-width:44px;text-align:right;color:#fde68a}
+.tabs{position:sticky;top:56px;z-index:45;background:rgba(238,244,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink2);font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;transition:all .2s;white-space:nowrap}
+.tabs button:hover{border-color:var(--accent);color:var(--accentD)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 40%,transparent)}
+.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin-left:6px;vertical-align:middle}
+.tabs button.done .dot{background:#22c55e}
+.panel{display:none;padding:20px 0 48px;animation:fade .35s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--accentD),#0a1f35 60%,var(--accentD));color:#fff;padding:34px 28px 28px;box-shadow:0 18px 40px rgba(10,31,53,.28)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 45%),radial-gradient(circle at 10% 90%,color-mix(in srgb,var(--accent2) 32%,transparent),transparent 40%)}
+.hero>*{position:relative}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.hero h1{margin:14px 0 6px;font-size:clamp(26px,4.6vw,36px);line-height:1.25;letter-spacing:.5px}
+.hero .sub{font-size:17px;color:#dbeafe;max-width:720px}
+.hero .badge-chip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border-radius:14px;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.5);color:#fde68a;font-weight:700;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:16px 0;box-shadow:0 6px 18px rgba(18,38,58,.05)}
+.card h2{margin:0 0 12px;font-size:24px;line-height:1.3;display:flex;align-items:center;gap:10px}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,#fff);color:var(--accentD);font-size:16px;font-weight:800;flex:none}
+.card h3{margin:18px 0 8px;font-size:19px;line-height:1.4}
+.muted{color:var(--ink2);font-size:15px}
+.note{font-size:14px;color:var(--ink2);background:#f6f9fc;border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px;margin:10px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.obj{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;transition:all .2s;font-size:16px;color:var(--ink)}
+.obj:hover{border-color:var(--accent);transform:translateY(-1px)}
+.obj .box{flex:none;width:26px;height:26px;border-radius:9px;border:2px solid #b6c6d6;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;margin-top:1px}
+.obj.done .box{background:var(--ok);border-color:var(--ok)}
+.obj.done .box:after{content:"✓";font-weight:900}
+.obj.done{background:#f0fdf4;border-color:#bbf7d0}
+.road{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:8px}
+.road .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.road .step b{display:block;font-size:16px}
+.road .step span{font-size:14px;color:var(--ink2)}
+.road .step i{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-style:normal;font-weight:800;margin-bottom:6px}
+.kp{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;background:#fff}
+.kp h3{margin:0 0 6px}
+.kp .tip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--accent2) 18%,#fff);color:#92400e;font-size:14px;font-weight:700}
+.kp .fx{display:inline-block;margin:8px 6px 0 0;padding:4px 12px;border-radius:10px;background:#0f172a;color:#fde68a;font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.lesson{font-family:var(--serif);font-size:19px;line-height:2.1;background:#fffdf7;border:1px solid #f0e2c0;border-radius:16px;padding:18px 20px;white-space:pre-wrap}
+.lesson .ttl{font-family:var(--font);font-weight:800;font-size:17px;color:#92400e;display:block;margin:14px 0 4px}
+.lesson .ttl:first-child{margin-top:0}
+.chant{font-size:19px;line-height:2;background:#eef2ff;border:1px solid #c7d2fe;border-radius:16px;padding:16px 20px;white-space:pre-wrap}
+.chant .zh{display:block;font-size:15px;color:#4b5563;font-family:var(--font)}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:12px 0}
+.fc{perspective:900px;height:180px;cursor:pointer;user-select:none}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fc-inner{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;border:1px solid var(--line);background:#fff;box-shadow:0 6px 14px rgba(18,38,58,.08)}
+.fc-face b{font-size:40px;line-height:1.2}
+.fc-face small{font-size:13px;color:var(--ink2);display:block;line-height:1.45}
+.fc-front{background:linear-gradient(160deg,#fff 55%,color-mix(in srgb,var(--accent) 12%,#fff))}
+.fc-front .p{font-size:15px;color:var(--accentD);font-weight:700}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,#fffdf5,#fff 60%);border-color:color-mix(in srgb,var(--accent2) 35%,#fff)}
+.fc-back b{font-size:23px}
+.fc-back small{font-size:14px;color:var(--ink)}
+.fc-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 2px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;color:var(--ink2)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border:0;border-radius:14px;padding:10px 18px;font-weight:800;font-size:16px;background:linear-gradient(135deg,var(--accent),var(--accentD));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{background:#fff;color:var(--accentD);border:1px solid var(--line);box-shadow:none}
+.btn.warn{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.lab{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 8px 22px rgba(18,38,58,.06)}
+.lab header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lab header .tag{font-size:12px;font-weight:800;letter-spacing:1px;color:#fff;background:var(--accent);padding:2px 9px;border-radius:8px}
+.lab header h3{margin:0;font-size:20px}
+.lab .stage{margin:12px 0;padding:14px;border-radius:16px;background:#f5f9fd;border:1px dashed #bfd4e6}
+.tenframe{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#fff;border:2px solid #94a3b8;border-radius:12px;padding:6px;width:190px}
+.tf i{display:block;aspect-ratio:1;border-radius:50%;background:#e2e8f0;transition:all .35s}
+.tf i.on{background:var(--accent)}
+.tf i.gone{background:#fecdd3;transform:scale(.82);opacity:.55;box-shadow:inset 0 0 0 2px #e11d48}
+.tf i.left{background:#fbbf24}
+.extra{display:flex;gap:6px;flex-wrap:wrap}
+.extra i{width:24px;height:24px;border-radius:50%;background:var(--accent)}
+.steps{margin:10px 0 0;padding:0;list-style:none}
+.steps li{padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);margin:6px 0;opacity:.45;transition:all .3s}
+.steps li.on{opacity:1;border-color:var(--accent);box-shadow:0 4px 10px color-mix(in srgb,var(--accent) 20%,transparent)}
+.slice{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.slice .chip{font-size:26px;font-weight:800;padding:6px 14px;border-radius:14px;background:#fff;border:2px solid var(--line);min-width:54px;text-align:center}
+.slice .chip.q{border-style:dashed;border-color:var(--accent2);color:var(--accent2)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-weight:800;font-size:17px;transition:all .2s}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt.ok{border-color:var(--ok);background:#dcfce7;color:#166534}
+.opt.bad{border-color:var(--bad);background:#ffe4e6;color:#9f1239}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,#fff)}
+.fb{min-height:28px;margin-top:10px;font-weight:700;text-align:center}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pv{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.pv .box{min-width:150px;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:#fff}
+.pv .box .big{font-size:42px;font-weight:900;color:var(--accentD);line-height:1.1}
+.pv .box .lbl{font-size:14px;color:var(--ink2)}
+.rods{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rod{display:flex;gap:2px;padding:3px;border-radius:6px;background:#fff7ed;border:1px solid #fed7aa}
+.rod i{width:7px;height:44px;border-radius:3px;background:linear-gradient(#f59e0b,#d97706)}
+.cube{width:14px;height:14px;border-radius:3px;background:linear-gradient(#38bdf8,#0284c7);margin:2px}
+.cubes{display:flex;flex-wrap:wrap;max-width:90px;justify-content:center}
+input[type=range]{width:min(420px,90%);accent-color:var(--accent)}
+.numinput{font-size:28px;font-weight:900;width:120px;text-align:center;border:2px solid var(--line);border-radius:14px;padding:6px 8px;font-family:inherit}
+.keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:10px auto 0}
+.keypad button{font-size:20px;font-weight:800;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff}
+.keypad button:hover{border-color:var(--accent)}
+.keypad button.wide{grid-column:span 3}
+.keypad button.go{grid-column:span 2;background:var(--accent);color:#fff;border:0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.item{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:17px;transition:all .2s}
+.item:hover{border-color:var(--accent)}
+.item.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,#fff);transform:scale(1.06)}
+.item.fixed{background:#dcfce7;border-color:#86efac}
+.buckets{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.bucket{flex:1;min-width:160px;border:2px dashed var(--accent);border-radius:16px;padding:10px;min-height:90px;text-align:center;background:#fff}
+.bucket b{display:block;margin-bottom:6px;color:var(--accentD)}
+.bucket .drop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.clockwrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center;justify-content:center}
+.clock{width:190px;height:190px;border-radius:50%;background:#fff;border:6px solid var(--accentD);position:relative;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+.clock .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:var(--accentD);border-radius:6px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.clock .h{width:8px;height:52px;margin-left:-4px}
+.clock .m{width:5px;height:74px;margin-left:-2.5px;background:var(--accent2)}
+.clock .dot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--accentD);transform:translate(-50%,-50%)}
+.clock .num{position:absolute;font-weight:800;font-size:15px;transform:translate(-50%,-50%);color:var(--accentD)}
+.qa{border:1px solid var(--line);border-radius:16px;margin:10px 0;background:#fff;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;font-size:16px;display:flex;gap:10px;align-items:flex-start}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.qa[open] summary{border-bottom:1px solid var(--line);background:#f8fbff}
+.qa .a{padding:12px 16px;color:var(--ink);font-size:16px}
+.quizq{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
+.quizq .q{font-weight:700;font-size:17px;margin-bottom:10px}
+.quizq .q em{font-style:normal;color:var(--accentD)}
+.qopts{display:grid;gap:8px}
+.qopt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-size:16px;transition:all .15s}
+.qopt:hover:not(:disabled){border-color:var(--accent)}
+.qopt.ok{border-color:var(--ok);background:#dcfce7}
+.qopt.bad{border-color:var(--bad);background:#ffe4e6}
+.qopt:disabled{cursor:default}
+.qexp{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0f9ff;border-left:4px solid var(--accent);font-size:15px}
+.qexp.show{display:block}
+.quizres{display:none;text-align:center;padding:26px 16px;border-radius:20px;background:linear-gradient(160deg,#fff7e6,#fff);border:1px solid #fde68a;margin-top:14px}
+.quizres.show{display:block}
+.medal{font-size:72px;line-height:1;display:inline-block;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
+.quizres h3{font-size:22px;margin:8px 0 4px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+.wrongbox{background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:14px 16px;margin:12px 0}
+.wrongbox li{margin:6px 0}
+.deep{background:linear-gradient(160deg,#0b2545,#123a5c);color:#e2e8f0;border-radius:20px;padding:22px;margin:16px 0}
+.deep h2{color:#fff}
+.deep h3{color:#fde68a}
+.deep .qa{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.deep .qa summary{color:#fff}
+.deep .qa .a{color:#e2e8f0}
+.deep .qa summary:before{background:#f59e0b;color:#0b2545}
+.deep .exp{background:rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;margin-top:12px}
+.deep ol{margin:8px 0 0;padding-left:22px}
+.deep label{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.readdone{display:flex;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
+.foot{text-align:center;color:var(--ink2);font-size:13px;padding:22px 0 40px;position:relative;z-index:1}
+.badgewall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:12px}
+.bd{border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:#fff;opacity:.55;filter:grayscale(1);transition:all .3s}
+.bd.got{opacity:1;filter:none;border-color:#fcd34d;background:linear-gradient(160deg,#fffbeb,#fff);box-shadow:0 6px 16px rgba(217,119,6,.16)}
+.bd .ic{font-size:30px;display:block}
+.bd b{display:block;font-size:15px;margin-top:4px}
+.bd small{font-size:12px;color:var(--ink2)}
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.ucard{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;transition:all .2s;position:relative;overflow:hidden}
+.ucard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(18,38,58,.12)}
+.ucard .no{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.ucard h3{margin:4px 0 6px;font-size:19px}
+.ucard p{margin:0;font-size:14px;color:var(--ink2)}
+.ucard .ubar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:10px}
+.ucard .ubar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
+.ucard .pct{font-size:13px;font-weight:800;color:var(--accentD);margin-top:4px;display:block}
+.ucard .bdg{position:absolute;right:10px;top:10px;font-size:26px;opacity:.25}
+.ucard.done .bdg{opacity:1}
+.subjhead{border-radius:22px;padding:26px;color:#fff;background:linear-gradient(135deg,var(--accentD),#0a1f35);margin:16px 0;position:relative;overflow:hidden}
+.subjhead h1{margin:0 0 6px;font-size:30px}
+.subjhead:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 20%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 50%)}
+.subjhead>*{position:relative}
+.bigstat{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.bigstat div{background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;font-size:14px}
+.bigstat b{font-size:22px}
+@media(max-width:640px){.card{padding:16px}.hero{padding:24px 18px}.tb-progress .bar{width:70px}.fc{height:160px}.fc-face b{font-size:34px}.tabs button{font-size:14px;padding:7px 11px}}
+@media print{.topbar,.tabs,#bgCanvas,.confetti{display:none}.panel{display:block!important}}
+
+/* ===== v2 additions ===== */
+.mm-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mm-board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mm-col{display:flex;flex-direction:column;gap:8px}
+.mm-i{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-size:17px;font-weight:700;text-align:left;transition:all .18s;min-height:46px}
+.mm-i:hover{border-color:var(--accent);transform:translateY(-1px)}
+.mm-i.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,#fff)}
+.mm-i.fixed{border-color:#86efac;background:#dcfce7;color:#166534;cursor:default;opacity:.85}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:200}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ok-t{color:#166534;font-weight:700}
+body.in-frame .topbar .back{display:none}
+.shapebtn{font-size:18px;font-weight:800}
+.shape-stage{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;min-height:150px}
+.shape-box{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);min-width:120px}
+.shape-box svg{display:block}
+.lab.quiz .q{font-size:18px;font-weight:800}
+.stage .big{font-size:32px;font-weight:900;color:var(--accentD)}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip-dot{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:19px;padding:0 8px}
+.chip-dot.q{border-style:dashed;border-color:var(--accent2);color:#b45309}
+.chip-dot.hit{background:#dcfce7;border-color:#86efac}
+.chip-dot.miss{background:#ffe4e6;border-color:#fda4af}
+.readcard{background:linear-gradient(160deg,#f0f9ff,#fff);border:1px solid #bae6fd;border-radius:16px;padding:16px 18px;margin:10px 0}
+.readcard h3{margin:0 0 6px;font-size:18px;color:#0c4a6e}
+.readcard p{margin:6px 0}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;cursor:pointer;transition:all .2s}
+.wcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.wcard .big{font-size:30px;font-weight:900;color:var(--accentD);line-height:1.2}
+.wcard .p{font-size:14px;color:var(--accent);font-weight:700}
+.wcard .zh{font-size:15px;color:var(--ink)}
+.wcard .tip{font-size:12px;color:var(--ink2);margin-top:4px}
+
+.pick-prog{font-size:14px;font-weight:700;color:var(--accentD);margin-bottom:8px;text-align:center}
+.pick-show{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:6px 0 12px;min-height:40px}
+.pickbox .q{text-align:center;font-size:19px;font-weight:800;margin:8px 0}
+.pick-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.pick-opts .qopt{font-size:18px;font-weight:800;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff;text-align:center}
+.pick-opts .qopt:hover{border-color:var(--accent)}
+.pick-end{text-align:center}
+</style></head>
+<body data-subject="chinese" data-unit="yw8">
+<canvas id="bgCanvas"></canvas>
+<header class="topbar"><div class="wrap"><a class="back" href="../index.html">← 目录</a><div class="tb-title">📖 语文 · 第八单元 · 课文 · 动物世界</div><div class="tb-progress"><div class="bar"><i id="barFill"></i></div><span id="barTxt">0%</span></div></div></header>
+<nav class="tabs"><div class="wrap"><button data-tab="overview">导览<i class="dot"></i></button><button data-tab="book">课文<i class="dot"></i></button><button data-tab="words">生字<i class="dot"></i></button><button data-tab="lab">互动<i class="dot"></i></button><button data-tab="quiz">闯关<i class="dot"></i></button><button data-tab="review">复盘<i class="dot"></i></button></div></nav>
+<main class="wrap">
+<section class="panel" id="panel-overview">
+  <div class="hero"><span class="kicker">统编版 · 一年级下册 · 第八单元</span><h1>🦎 课文 · 动物世界</h1><div class="sub">课文 18 棉花姑娘 · 课文 19 咕咚 · 课文 20 小壁虎借尾巴 · 语文园地八（画鸡）</div><div class="badge-chip">单元主题：动物的本领 · 科学童话 · 不盲从</div></div>
+  <div class="card"><h2><span class="num">✓</span>学习目标 · 完成一项就点亮一项</h2><button type="button" class="obj"><span class="box"></span><span>会写 24 个字，认识“棉、姑、娘、蚜、啄、咕、咚、壁、虎”等字</span></button><button type="button" class="obj"><span class="box"></span><span>知道燕子、啄木鸟、青蛙、七星瓢虫各会捉哪里的害虫</span></button><button type="button" class="obj"><span class="box"></span><span>能说出小鱼、老牛、燕子尾巴的用处</span></button><button type="button" class="obj"><span class="box"></span><span>知道“咕咚”是什么，懂得遇到事情要弄清真相，不盲从</span></button><button type="button" class="obj"><span class="box"></span><span>背诵《画鸡》</span></button></div>
+  <div class="card"><h2><span class="num">路</span>学习路线</h2><div class="road"><div class="step"><i>1</i><b>读课文</b><span>三篇有趣的科学童话</span></div><div class="step"><i>2</i><b>认生字</b><span>24 个会写字 + 重点会认字</span></div><div class="step"><i>3</i><b>玩配对</b><span>谁有什么本领？</span></div><div class="step"><i>4</i><b>去闯关</b><span>5 道题拿勋章</span></div></div></div>
+  
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 0"><a class="btn sec" href="yw7.html">← 第七单元 课文 · 好习惯</a><a class="btn" href="../index.html">回到总目录 →</a></div>
+</section>
+<section class="panel" id="panel-book"><h2 style="font-size:24px;margin:6px 0 4px">📘 课本原文</h2><p class="muted" style="margin:0 0 4px">统编版 · 一年级下册</p><div class="card"><h2><span class="num">1</span>18 棉花姑娘<span class="muted" style="font-size:14px;font-weight:600;margin-left:auto">课文 · 分角色朗读</span></h2><div class="lesson">棉花姑娘生病了，叶子上有许多可恶的蚜虫。她多么盼望有医生来给她治病啊！
+燕子飞来了。棉花姑娘说：“请你帮我捉害虫吧！”燕子说：“对不起，我只会捉空中飞的害虫，你还是请别人帮忙吧！”
+啄木鸟飞来了。棉花姑娘说：“请你帮我捉害虫吧！”啄木鸟说：“对不起，我只会捉树干里的害虫，你还是请别人帮忙吧！”
+青蛙跳来了。棉花姑娘高兴地说：“请你帮我捉害虫吧！”青蛙说：“对不起，我只会捉田里的害虫，你还是请别人帮忙吧！”
+忽然，一群圆圆的小虫子飞来了，很快就把蚜虫吃光了。棉花姑娘惊奇地问：“你们是谁呀？”小虫说：“我们身上有七个斑点，就像七颗星星，大家叫我们七星瓢虫。”
+不久，棉花姑娘的病好了，长出了碧绿碧绿的叶子，吐出了雪白雪白的棉花。她咧开嘴笑啦！</div><div class="note">燕子捉空中的害虫，啄木鸟捉树干里的，青蛙捉田里的，七星瓢虫吃蚜虫。</div></div><div class="card"><h2><span class="num">2</span>19 咕咚<span class="muted" style="font-size:14px;font-weight:600;margin-left:auto">课文 · 朗读</span></h2><div class="lesson">木瓜熟了。一个木瓜从高高的树上掉进湖里，咕咚！
+兔子吓了一跳，拔腿就跑。小猴子看见了，问他为什么跑。兔子一边跑一边叫：“不好啦，‘咕咚’可怕极了！”
+小猴子一听，就跟着跑起来。他一边跑一边大叫：“不好啦，不好啦，‘咕咚’来了，大家快跑哇！”
+这一下可热闹了。狐狸呀，山羊啊，小鹿哇，一个跟着一个跑起来。大伙一边跑一边叫：“快逃命啊，‘咕咚’来了！”
+大象看见了，也跟着跑起来。野牛拦住他，问：“‘咕咚’在哪里，你看见了？”大象说：“没看见，大伙都说‘咕咚’来了。”野牛又问大伙，大伙也都说没看见。最后问兔子，兔子说：“是我听见的，‘咕咚’就在那边的湖里。”
+兔子领着大家来到湖边。正好又有一个木瓜从高高的树上掉进湖里，咕咚！大伙你看看我，我看看你，都笑了。</div><div class="note">“咕咚”不是怪物，是木瓜掉进湖里的声音。听到的事情要亲眼看看、弄清楚。</div></div><div class="card"><h2><span class="num">3</span>20 小壁虎借尾巴<span class="muted" style="font-size:14px;font-weight:600;margin-left:auto">课文 · 朗读</span></h2><div class="lesson">小壁虎在墙角捉蚊子，一条蛇咬住了他的尾巴。小壁虎一挣，挣断尾巴逃走了。
+没有尾巴多难看哪！小壁虎想：向谁去借一条尾巴呢？
+小壁虎爬呀爬，爬到小河边。他看见小鱼摇着尾巴，在河里游来游去。小壁虎说：“小鱼姐姐，您把尾巴借给我行吗？”小鱼说：“不行啊，我要用尾巴拨水呢。”
+小壁虎爬呀爬，爬到大树上。他看见老牛甩着尾巴，在树下吃草。小壁虎说：“牛伯伯，您把尾巴借给我行吗？”老牛说：“不行啊，我要用尾巴赶蝇子呢。”
+小壁虎爬呀爬，爬到房檐下。他看见燕子摆着尾巴，在空中飞来飞去。小壁虎说：“燕子阿姨，您把尾巴借给我行吗？”燕子说：“不行啊，我要用尾巴掌握方向呢。”
+小壁虎借不到尾巴，心里很难过。他爬呀爬，爬回家里找妈妈。小壁虎把借尾巴的事告诉了妈妈。妈妈笑着说：“傻孩子，你转过身子看看。”小壁虎转身一看，高兴得叫了起来：“我长出一条新尾巴啦！”</div><div class="note">小鱼的尾巴拨水，老牛的尾巴赶蝇子，燕子的尾巴掌握方向，小壁虎的尾巴断了还能再生！</div></div><div class="card"><h2><span class="num">4</span>语文园地八 · 日积月累<span class="muted" style="font-size:14px;font-weight:600;margin-left:auto">日积月累 · 背诵</span></h2><div class="lesson">画鸡
+〔明〕唐寅
+头上红冠不用裁，满身雪白走将来。
+平生不敢轻言语，一叫千门万户开。</div><div class="note">头上红红的鸡冠不用裁剪，一身雪白走过来。它平常不轻易叫，一叫千家万户都打开了门——这是写大公鸡！</div></div></section>
+<section class="panel" id="panel-words"><div class="card"><h2><span class="num">字</span>本单元生字 · 点一点翻面</h2><p class="muted">正面看拼音，背面看结构、部首和组词。会写字来自课本最后的《写字表》，会认字为课文中要求认识的字。</p><div class="fc-toolbar"><button class="pill on" data-filter="all">全部 74</button><button class="pill" data-filter="write">会写 24</button><button class="pill" data-filter="read">会认 50</button></div><div class="flipgrid"><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bìng</div><b>病</b><small>会写字</small></div><div class="fc-face fc-back"><b>病</b><small>半包围<br>病字旁<br>组词：生病 病人</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">tā</div><b>她</b><small>会写字</small></div><div class="fc-face fc-back"><b>她</b><small>左右结构<br>女字旁<br>组词：她们 她的</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yī</div><b>医</b><small>会写字</small></div><div class="fc-face fc-back"><b>医</b><small>半包围<br>匚字框<br>组词：医生 医生</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bié</div><b>别</b><small>会写字</small></div><div class="fc-face fc-back"><b>别</b><small>左右结构<br>立刀旁<br>组词：别人 分别</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">gàn</div><b>干</b><small>会写字</small></div><div class="fc-face fc-back"><b>干</b><small>独体字<br>干字旁<br>组词：树干 能干</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">qí</div><b>奇</b><small>会写字</small></div><div class="fc-face fc-back"><b>奇</b><small>上下结构<br>大字头<br>组词：惊奇 奇怪</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">qī</div><b>七</b><small>会写字</small></div><div class="fc-face fc-back"><b>七</b><small>独体字<br>一<br>组词：七个 七天</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">xīng</div><b>星</b><small>会写字</small></div><div class="fc-face fc-back"><b>星</b><small>上下结构<br>日字底<br>组词：星星 七星瓢虫</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">xià</div><b>吓</b><small>会写字</small></div><div class="fc-face fc-back"><b>吓</b><small>左右结构<br>口字旁<br>组词：吓了一跳 惊吓</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">pà</div><b>怕</b><small>会写字</small></div><div class="fc-face fc-back"><b>怕</b><small>左右结构<br>竖心旁<br>组词：害怕 不怕</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">gēn</div><b>跟</b><small>会写字</small></div><div class="fc-face fc-back"><b>跟</b><small>左右结构<br>足字旁<br>组词：跟着 跟头</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">qǐ</div><b>起</b><small>会写字</small></div><div class="fc-face fc-back"><b>起</b><small>半包围<br>走字旁<br>组词：跑起来 起来</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">jiā</div><b>家</b><small>会写字</small></div><div class="fc-face fc-back"><b>家</b><small>上下结构<br>宝盖头<br>组词：大家 回家</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yáng</div><b>羊</b><small>会写字</small></div><div class="fc-face fc-back"><b>羊</b><small>独体字<br>羊字头<br>组词：山羊 小羊</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">xiàng</div><b>象</b><small>会写字</small></div><div class="fc-face fc-back"><b>象</b><small>上下结构<br>象字底<br>组词：大象 现象</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">dōu</div><b>都</b><small>会写字</small></div><div class="fc-face fc-back"><b>都</b><small>左右结构<br>双耳旁<br>组词：都是 都笑了</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhuō</div><b>捉</b><small>会写字</small></div><div class="fc-face fc-back"><b>捉</b><small>左右结构<br>提手旁<br>组词：捉蚊子 捉虫</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">tiáo</div><b>条</b><small>会写字</small></div><div class="fc-face fc-back"><b>条</b><small>上下结构<br>木字底<br>组词：一条 条件</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">xiàng</div><b>向</b><small>会写字</small></div><div class="fc-face fc-back"><b>向</b><small>半包围<br>口字旁<br>组词：向谁 方向</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">pá</div><b>爬</b><small>会写字</small></div><div class="fc-face fc-back"><b>爬</b><small>半包围<br>爪字底<br>组词：爬呀爬 爬山</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">jiě</div><b>姐</b><small>会写字</small></div><div class="fc-face fc-back"><b>姐</b><small>左右结构<br>女字旁<br>组词：姐姐 姐妹</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">nín</div><b>您</b><small>会写字</small></div><div class="fc-face fc-back"><b>您</b><small>上下结构<br>心字底<br>组词：您好 您们</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">cǎo</div><b>草</b><small>会写字</small></div><div class="fc-face fc-back"><b>草</b><small>上下结构<br>草字头<br>组词：吃草 小草</small></div></div></div><div class="fc" data-tag="write"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">fáng</div><b>房</b><small>会写字</small></div><div class="fc-face fc-back"><b>房</b><small>半包围<br>户字旁<br>组词：房檐 房子</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">mián</div><b>棉</b><small>会认字</small></div><div class="fc-face fc-back"><b>棉</b><small>会认字<br><br>组词：棉花 棉衣</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">gū</div><b>姑</b><small>会认字</small></div><div class="fc-face fc-back"><b>姑</b><small>会认字<br><br>组词：姑娘</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">niáng</div><b>娘</b><small>会认字</small></div><div class="fc-face fc-back"><b>娘</b><small>会认字<br><br>组词：姑娘</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhì</div><b>治</b><small>会认字</small></div><div class="fc-face fc-back"><b>治</b><small>会认字<br><br>组词：治病 医治</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yá</div><b>蚜</b><small>会认字</small></div><div class="fc-face fc-back"><b>蚜</b><small>会认字<br><br>组词：蚜虫</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">pàn</div><b>盼</b><small>会认字</small></div><div class="fc-face fc-back"><b>盼</b><small>会认字<br><br>组词：盼望 期盼</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yàn</div><b>燕</b><small>会认字</small></div><div class="fc-face fc-back"><b>燕</b><small>会认字<br><br>组词：燕子</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bāng</div><b>帮</b><small>会认字</small></div><div class="fc-face fc-back"><b>帮</b><small>会认字<br><br>组词：帮忙 帮助</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhuó</div><b>啄</b><small>会认字</small></div><div class="fc-face fc-back"><b>啄</b><small>会认字<br><br>组词：啄木鸟</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">wā</div><b>蛙</b><small>会认字</small></div><div class="fc-face fc-back"><b>蛙</b><small>会认字<br><br>组词：青蛙</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">piáo</div><b>瓢</b><small>会认字</small></div><div class="fc-face fc-back"><b>瓢</b><small>会认字<br><br>组词：瓢虫</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bān</div><b>斑</b><small>会认字</small></div><div class="fc-face fc-back"><b>斑</b><small>会认字<br><br>组词：斑点 斑马</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">tǔ</div><b>吐</b><small>会认字</small></div><div class="fc-face fc-back"><b>吐</b><small>会认字<br><br>组词：吐出 吐泡泡</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bì</div><b>碧</b><small>会认字</small></div><div class="fc-face fc-back"><b>碧</b><small>会认字<br><br>组词：碧绿 碧绿碧绿</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">liě</div><b>咧</b><small>会认字</small></div><div class="fc-face fc-back"><b>咧</b><small>会认字<br><br>组词：咧开嘴</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">shú</div><b>熟</b><small>会认字</small></div><div class="fc-face fc-back"><b>熟</b><small>会认字<br><br>组词：成熟 熟了</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">diào</div><b>掉</b><small>会认字</small></div><div class="fc-face fc-back"><b>掉</b><small>会认字<br><br>组词：掉进 掉下</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">hú</div><b>湖</b><small>会认字</small></div><div class="fc-face fc-back"><b>湖</b><small>会认字<br><br>组词：湖里 湖水</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">tū</div><b>突</b><small>会认字</small></div><div class="fc-face fc-back"><b>突</b><small>会认字<br><br>组词：忽然</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">táo</div><b>逃</b><small>会认字</small></div><div class="fc-face fc-back"><b>逃</b><small>会认字<br><br>组词：逃命 逃走</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">mìng</div><b>命</b><small>会认字</small></div><div class="fc-face fc-back"><b>命</b><small>会认字<br><br>组词：逃命 生命</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">hóu</div><b>猴</b><small>会认字</small></div><div class="fc-face fc-back"><b>猴</b><small>会认字<br><br>组词：猴子</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">hú</div><b>狐</b><small>会认字</small></div><div class="fc-face fc-back"><b>狐</b><small>会认字<br><br>组词：狐狸</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">lù</div><b>鹿</b><small>会认字</small></div><div class="fc-face fc-back"><b>鹿</b><small>会认字<br><br>组词：小鹿 梅花鹿</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yě</div><b>野</b><small>会认字</small></div><div class="fc-face fc-back"><b>野</b><small>会认字<br><br>组词：野牛 野外</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">lán</div><b>拦</b><small>会认字</small></div><div class="fc-face fc-back"><b>拦</b><small>会认字<br><br>组词：拦住 阻拦</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">lǐng</div><b>领</b><small>会认字</small></div><div class="fc-face fc-back"><b>领</b><small>会认字<br><br>组词：领着 带领</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bì</div><b>壁</b><small>会认字</small></div><div class="fc-face fc-back"><b>壁</b><small>会认字<br><br>组词：壁虎 墙壁</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">hǔ</div><b>虎</b><small>会认字</small></div><div class="fc-face fc-back"><b>虎</b><small>会认字<br><br>组词：壁虎 老虎</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">wén</div><b>蚊</b><small>会认字</small></div><div class="fc-face fc-back"><b>蚊</b><small>会认字<br><br>组词：蚊子 蚊虫</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yǎo</div><b>咬</b><small>会认字</small></div><div class="fc-face fc-back"><b>咬</b><small>会认字<br><br>组词：咬住 咬一口</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhèng</div><b>挣</b><small>会认字</small></div><div class="fc-face fc-back"><b>挣</b><small>会认字<br><br>组词：一挣 挣断</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">duàn</div><b>断</b><small>会认字</small></div><div class="fc-face fc-back"><b>断</b><small>会认字<br><br>组词：挣断 断开</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">nán</div><b>难</b><small>会认字</small></div><div class="fc-face fc-back"><b>难</b><small>会认字<br><br>组词：难看 难过</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">bō</div><b>拨</b><small>会认字</small></div><div class="fc-face fc-back"><b>拨</b><small>会认字<br><br>组词：拨水 拨动</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">shuǎi</div><b>甩</b><small>会认字</small></div><div class="fc-face fc-back"><b>甩</b><small>会认字<br><br>组词：甩着 甩掉</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yíng</div><b>蝇</b><small>会认字</small></div><div class="fc-face fc-back"><b>蝇</b><small>会认字<br><br>组词：蝇子 苍蝇</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yán</div><b>檐</b><small>会认字</small></div><div class="fc-face fc-back"><b>檐</b><small>会认字<br><br>组词：房檐 屋檐</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhǎng</div><b>掌</b><small>会认字</small></div><div class="fc-face fc-back"><b>掌</b><small>会认字<br><br>组词：掌握 手掌</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">wò</div><b>握</b><small>会认字</small></div><div class="fc-face fc-back"><b>握</b><small>会认字<br><br>组词：掌握 握手</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">shǎ</div><b>傻</b><small>会认字</small></div><div class="fc-face fc-back"><b>傻</b><small>会认字<br><br>组词：傻孩子</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">zhuǎn</div><b>转</b><small>会认字</small></div><div class="fc-face fc-back"><b>转</b><small>会认字<br><br>组词：转身 转弯</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">guān</div><b>冠</b><small>会认字</small></div><div class="fc-face fc-back"><b>冠</b><small>会认字<br><br>组词：鸡冠 冠子</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">cái</div><b>裁</b><small>会认字</small></div><div class="fc-face fc-back"><b>裁</b><small>会认字<br><br>组词：裁剪 不用裁</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">mǎn</div><b>满</b><small>会认字</small></div><div class="fc-face fc-back"><b>满</b><small>会认字<br><br>组词：满身 满天</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">píng</div><b>平</b><small>会认字</small></div><div class="fc-face fc-back"><b>平</b><small>会认字<br><br>组词：平生 平常</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">gǎn</div><b>敢</b><small>会认字</small></div><div class="fc-face fc-back"><b>敢</b><small>会认字<br><br>组词：不敢 勇敢</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">qīng</div><b>轻</b><small>会认字</small></div><div class="fc-face fc-back"><b>轻</b><small>会认字<br><br>组词：轻易 轻声</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">yán</div><b>言</b><small>会认字</small></div><div class="fc-face fc-back"><b>言</b><small>会认字<br><br>组词：言语 发言</small></div></div></div><div class="fc" data-tag="read"><div class="fc-inner"><div class="fc-face fc-front"><div class="p">hù</div><b>户</b><small>会认字</small></div><div class="fc-face fc-back"><b>户</b><small>会认字<br><br>组词：万户 门户</small></div></div></div></div></div></section>
+<section class="panel" id="panel-lab"><div class="lab"><header><span class="tag">互动 ②</span><h3>动物医生的本领 · 连一连</h3></header><p class="muted">读完三篇课文，你一定能把这些动物和它们的本领连起来。</p><div class="stage" id="labStage"><div class="mm" data-match='{"rounds":[{"title":"第一轮：棉花姑娘的动物医生","hint":"谁会捉哪里的害虫？","pairs":[["燕子","捉空中飞的害虫"],["啄木鸟","捉树干里的害虫"],["青蛙","捉田里的害虫"],["七星瓢虫","吃光蚜虫"]]},{"title":"第二轮：小壁虎借尾巴","hint":"尾巴有什么用处？","pairs":[["小鱼","尾巴拨水"],["老牛","尾巴赶蝇子"],["燕子","尾巴掌握方向"],["小壁虎","尾巴断了能再生"]]}]}'></div></div><div class="fb" id="labFb"></div></div><div class="note">小壁虎爬呀爬，爬了三个地方：小河边、大树上、房檐下。读的时候注意“爬呀爬”要读得慢一点，好像很累的样子。</div></section>
+<section class="panel" id="panel-quiz"><div class="card"><h2><span class="num">关</span>课文 · 动物世界 · 闯关（满分 100 分）</h2><p class="muted">共 5 题，每题 20 分。点一下选项就会知道对错，全部答完颁发勋章。当前最好成绩：<b id="bestShow">0 分</b></p><div id="quizMount"></div></div></section>
+<section class="panel" id="panel-review">
+    <div class="card"><h2><span class="num">问</span>复盘问答 · 合上书想一想</h2><p class="muted">先自己说一说，再点开看参考答案。</p><details class="qa"><summary>燕子、啄木鸟、青蛙、七星瓢虫各会捉哪里的害虫？</summary><div class="a">燕子捉空中飞的害虫；啄木鸟捉树干里的害虫；青蛙捉田里的害虫；七星瓢虫吃叶子上的蚜虫。</div></details><details class="qa"><summary>《咕咚》这个故事告诉我们什么？</summary><div class="a">遇到事情要弄清真相，不能听别人怎么说就跟着跑、跟着喊。野牛的做法最好：先问清楚“在哪里，你看见了？”</div></details><details class="qa"><summary>小鱼、老牛、燕子的尾巴各有什么用处？</summary><div class="a">小鱼的尾巴用来拨水；老牛的尾巴用来赶蝇子；燕子的尾巴用来掌握方向。</div></details><details class="qa"><summary>“咕咚”来了，动物们为什么都跟着跑？</summary><div class="a">因为兔子听见“咕咚”的声音就吓得跑起来，大家没有看见“咕咚”是什么，就一个跟着一个跑。</div></details></div>
+    <div class="card"><h2><span class="num">错</span>我的错题本</h2><div class="wrongbox" id="wrongBook"></div></div>
+    <div class="deep"><h2>🔭 拓展阅读</h2><div class="readcard"><h3>七星瓢虫：蚜虫的天敌</h3><p>七星瓢虫因为背上有七个黑点而得名。它一天能吃掉很多蚜虫，是农民伯伯的好帮手。</p><p>像七星瓢虫这样以害虫为食的昆虫，叫“益虫”。还有螳螂、蜻蜓、蜜蜂……它们都在帮助植物。</p></div><div class="readcard"><h3>动物的尾巴有什么用？</h3><p>小鱼的尾巴像船舵和船桨，能拨水、控制方向；老牛的尾巴像一把小扇子，可以赶走叮它的蝇子；燕子飞行时把尾巴张开或合拢，就像飞机的尾翼，用来掌握方向。</p><p>壁虎的尾巴更神奇：遇到危险时，它会把尾巴挣断，尾巴还在动，吸引敌人的注意，自己趁机逃走。过些日子，它又会长出一条新尾巴。</p></div><div class="readcard"><h3>《咕咚》告诉我们的科学精神</h3><p>听说“咕咚来了”就跑，是没弄清真相。科学探究的第一步就是：不要人云亦云，要亲眼观察、亲自实验。</p><p>野牛问了大家一个关键的问题：“你看见了吗？”下次听到奇怪的消息，也先问一句：“是真的吗？证据呢？”</p></div></div>
+    <div class="card"><h2><span class="num">家</span>给家长的话</h2><div style="font-size:16px;line-height:1.9">本单元三篇都是科学童话，最适合“演一演”。可以和孩子分角色读《棉花姑娘》《小壁虎借尾巴》，让孩子当提问的棉花姑娘和小壁虎；读完一起找一找每只动物的本领。也可以讲讲“咕咚”的故事，问问孩子：“如果你是野牛，你会怎么做？”培养孩子遇事多想一步、验证真相的习惯。</div></div>
+    <div class="card" style="text-align:center"><h3 style="margin-top:0">本单元来源</h3><p class="muted">课文原文依据统编版一年级下册《语文》电子教材课文 18—20、语文园地八；生字表依据课本《写字表》第 118—119 页。</p></div>
+  </section>
+</main>
+<footer class="foot">一年级下册学习工作台 · 语文 · 第八单元 课文 · 动物世界<br>学习进度、错题和成绩只保存在这台设备的浏览器里。</footer>
+<script type="application/json" id="quizData">[{"q":"《棉花姑娘》里，是谁治好了棉花姑娘的病？","opts":["七星瓢虫","燕子","青蛙","啄木鸟"],"a":0,"exp":"七星瓢虫身上有七个斑点，像七颗星星，它很快就把蚜虫吃光了。"},{"q":"《咕咚》中的“咕咚”到底是什么？","opts":["木瓜掉进湖里发出的声音","一只大怪兽","青蛙跳水的声音","打雷的声音"],"a":0,"exp":"是一个木瓜从高高的树上掉进湖里，发出“咕咚”的声音。"},{"q":"小壁虎的尾巴是怎么断的？","opts":["被蛇咬住，一挣断了","自己咬断的","被人剪断的","被老牛踩断的"],"a":0,"exp":"“一条蛇咬住了他的尾巴。小壁虎一挣，挣断尾巴逃走了。”"},{"q":"燕子说，它的尾巴有什么用？","opts":["掌握方向","拨水","赶蝇子","漂亮"],"a":0,"exp":"小鱼用尾巴拨水，老牛用尾巴赶蝇子，燕子用尾巴掌握方向。"},{"q":"小壁虎最后为什么高兴得叫了起来？","opts":["它长出了一条新尾巴","它借到了尾巴","妈妈送给它新尾巴","它捉到了蚊子"],"a":0,"exp":"妈妈让它转过身子看看，它发现自己长出了一条新尾巴。"}]</script>
+<script>(function(){var c=document.getElementById('bgCanvas');if(!c)return;var g=c.getContext('2d'),W,H,ps=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight;}rs();addEventListener('resize',rs);for(var i=0;i<26;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:8+Math.random()*26,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,h:Math.random()*360});function tick(){g.clearRect(0,0,W,H);var cs=getComputedStyle(document.body).getPropertyValue('--accent').trim()||'#0ea5e9';ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<-40)p.x=W+40;if(p.x>W+40)p.x=-40;if(p.y<-40)p.y=H+40;if(p.y>H+40)p.y=-40;g.globalAlpha=.07;g.fillStyle=cs;g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill();});g.globalAlpha=1;requestAnimationFrame(tick);}tick();})();</script>
+<script>(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var unit=document.body.dataset.unit||'x', KEY='g1v2:'+unit;
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  var state=load(); state.objs=state.objs||[]; state.wrong=state.wrong||[]; state.best=state.best||0;
+
+  function toast(msg){var t=$('#toast'); if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);} t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on')},1600);}
+
+  function speak(text,lang){try{if(!('speechSynthesis' in window))return; var u=new SpeechSynthesisUtterance(text); u.lang=lang||'en-US'; u.rate=0.82; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);}catch(e){}}
+
+  function confetti(){
+    var c=document.createElement('canvas'); c.className='confetti'; c.width=innerWidth; c.height=innerHeight; document.body.appendChild(c);
+    var g=c.getContext('2d'), cols=['#f59e0b','#0ea5e9','#22c55e','#e11d48','#8b5cf6','#fbbf24','#14b8a6'], ps=[];
+    for(var i=0;i<150;i++){ps.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,r:4+Math.random()*6,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-0.2+Math.random()*0.4,col:cols[i%cols.length],sq:Math.random()>0.4});}
+    var t0=performance.now();
+    (function tick(t){var e=t-t0; g.clearRect(0,0,c.width,c.height); ps.forEach(function(p){p.x+=p.vx; p.y+=p.vy; p.a+=p.va; g.save(); g.translate(p.x,p.y); g.rotate(p.a); g.fillStyle=p.col; g.globalAlpha=Math.max(0,1-e/3000); if(p.sq)g.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6); else {g.beginPath();g.arc(0,0,p.r/2,0,6.3);g.fill();} g.restore();}); if(e<3200)requestAnimationFrame(tick); else c.remove();})(t0);
+  }
+  function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)), t=a[i];a[i]=a[j];a[j]=t;} return a;}
+
+  // ---------- tabs ----------
+  var tabs=$$('.tabs button'), panels=$$('.panel');
+  function showTab(name){tabs.forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)}); panels.forEach(function(p){p.classList.toggle('on',p.id==='panel-'+name)}); if(history.replaceState)history.replaceState(null,'','#'+name); window.scrollTo({top:0,behavior:'smooth'});}
+  tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.dataset.tab)});});
+  var h=(location.hash||'').replace('#',''); if(h&&$('#panel-'+h)) showTab(h); else if(tabs[0]) showTab(tabs[0].dataset.tab);
+
+  // ---------- objectives ----------
+  var objs=$$('.obj');
+  function upd(){
+    var total=objs.length, done=objs.filter(function(o){return o.classList.contains('done')}).length;
+    var pct=total?Math.round(done/total*100):0;
+    var bar=$('#barFill'); if(bar)bar.style.width=pct+'%';
+    var txt=$('#barTxt'); if(txt)txt.textContent=pct+'%';
+    $$('.panel').forEach(function(p){
+      var os=$$('.obj',p), t=$('.tabs button[data-tab="'+p.id.replace('panel-','')+'"]');
+      if(t&&os.length){t.classList.toggle('done', os.every(function(o){return o.classList.contains('done')}));}
+    });
+    var qt=$('.tabs button[data-tab="quiz"]'); if(qt)qt.classList.toggle('done', (state.best||0)>=60);
+  }
+  objs.forEach(function(b,i){
+    if(state.objs.indexOf(i)>=0)b.classList.add('done');
+    b.addEventListener('click',function(){
+      b.classList.toggle('done');
+      var idx=objs.indexOf(b); var k=state.objs.indexOf(idx);
+      if(b.classList.contains('done')){ if(k<0)state.objs.push(idx); } else if(k>=0) state.objs.splice(k,1);
+      save(); upd();
+    });
+  });
+  upd();
+
+  // ---------- flip cards ----------
+  $$('.fc').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('flip'); var s=c.dataset.say; if(s&&c.dataset.lang)speak(s,c.dataset.lang);});});
+  $$('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=btn.dataset.filter, box=btn.closest('.card')||document;
+      $$('[data-filter]',box).forEach(function(b){b.classList.toggle('on',b===btn)});
+      $$('.flipgrid .fc',box).forEach(function(c){ c.style.display=(f==='all'||c.dataset.tag===f)?'':'none'; });
+    });
+  });
+
+  // ---------- matching lab ----------
+  function mountMatch(el){
+    var cfg=JSON.parse(el.dataset.match), rounds=cfg.rounds, ri=0, sel=null, ok=0;
+    function render(){
+      var r=rounds[ri];
+      el.innerHTML='<div class="mm-head"><b>'+ (r.title||cfg.title||'连一连') +'</b><span class="muted">'+ (r.hint||cfg.hint||'先点左边，再点右边') +'</span></div>'
+        +'<div class="mm-board"><div class="mm-col" data-side="L">'+r.pairs.map(function(p,i){return '<button class="mm-i" data-i="'+i+'" data-side="L">'+p[0]+'</button>'}).join('')+'</div><div class="mm-col" data-side="R">'+shuffle(r.pairs.map(function(p,i){return {t:p[1],i:i}})).map(function(o){return '<button class="mm-i" data-i="'+o.i+'" data-side="R">'+o.t+'</button>'}).join('')+'</div></div>'
+        +'<div class="fb" data-fb></div>'+(rounds.length>1?'<div class="muted" style="text-align:center;margin-top:6px">第 '+(ri+1)+' / '+rounds.length+' 轮</div>':'');
+      var fb=$('[data-fb]',el);
+      $$('.mm-i',el).forEach(function(b){
+        b.addEventListener('click',function(){
+          if(b.classList.contains('fixed'))return;
+          if(b.dataset.side==='L'){ $$('.mm-i[data-side="L"]',el).forEach(function(x){x.classList.remove('sel')}); b.classList.add('sel'); sel=b; if(cfg.speakLeft)speak(b.textContent,cfg.lang); return; }
+          if(!sel){ fb.textContent='先点左边的一项，再点右边与它配对的一项。'; fb.className='fb bad'; return; }
+          if(sel.dataset.i===b.dataset.i){
+            sel.classList.add('fixed'); b.classList.add('fixed'); sel.classList.remove('sel'); sel=null; ok++; fb.textContent='配对成功！'; fb.className='fb ok';
+            if(ok===rounds[ri].pairs.length){
+              ok=0; sel=null;
+              if(ri<rounds.length-1){ fb.textContent='这一轮全对！进入下一轮…'; setTimeout(function(){ri++; render();},900); }
+              else { fb.textContent='全部配对成功！'; confetti(); }
+            }
+          } else { b.classList.add('shake'); sel.classList.add('shake'); var s0=sel; setTimeout(function(){b.classList.remove('shake'); s0.classList.remove('shake');},450); fb.textContent='再想一想～'; fb.className='fb bad'; }
+        });
+      });
+    }
+    render();
+  }
+
+  // ---------- quiz ----------
+  function quiz(cfg){
+    var mount=$('#quizMount'); if(!mount)return;
+    var qs=cfg.q, ans=[];
+    mount.innerHTML=qs.map(function(q,i){
+      return '<div class="quizq" data-q="'+i+'"><div class="q"><em>'+(i+1)+'.</em> '+q.q+'</div><div class="qopts">'+q.opts.map(function(o,j){return '<button class="qopt" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>'}).join('')+'</div><div class="qexp">'+ (q.exp||'') +'</div></div>';
+    }).join('')+'<div class="quizres" id="quizRes"><div class="medal">🏅</div><h3></h3><p class="muted"></p><p style="margin-top:8px"><button class="btn sec" id="quizRetry">再挑战一次</button></p></div>';
+    var res=$('#quizRes');
+    function finish(){
+      var right=ans.filter(Boolean).length, score=right*20;
+      if(score>state.best){state.best=score;}
+      save(); upd();
+      res.classList.add('show');
+      var medal=score>=100?'🥇':score>=80?'🏅':score>=60?'🎖️':'🌱';
+      $('.medal',res).textContent=medal;
+      $('h3',res).textContent= score>=80? (cfg.medalName+'！'+score+' 分') : score>=60? ('过关！'+score+' 分') : ('再来一次吧 · '+score+' 分');
+      $('p.muted',res).textContent = cfg.medalDesc + (state.best>score? '（历史最好 '+state.best+' 分）':'');
+      if(score>=60){confetti(); if(cfg.say)speak(cfg.say,'en-US');}
+      res.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    mount.addEventListener('click',function(e){
+      var b=e.target.closest('.qopt'); if(!b)return; var box=b.closest('.quizq'); if(box.dataset.done)return;
+      var qi=+box.dataset.q, j=+b.dataset.j, q=qs[qi];
+      box.dataset.done='1';
+      $$('.qopt',box).forEach(function(o,k){o.disabled=true; if(k===q.a)o.classList.add('ok');});
+      if(j===q.a){ans[qi]=true;}
+      else{b.classList.add('bad'); ans[qi]=false; var item={q:q.q, a:q.opts[q.a], exp:q.exp||''}; if(!state.wrong.some(function(w){return w.q===item.q}))state.wrong.push(item); save(); renderWrong();}
+      var ex=$('.qexp',box); if(ex)ex.classList.add('show');
+      if(ans.filter(function(x){return x!==undefined}).length===qs.length) setTimeout(finish,350);
+    });
+    var rt=$('#quizRetry'); if(rt)rt.addEventListener('click',function(){mount.innerHTML=''; ans=[]; quiz(cfg);});
+  }
+  function renderWrong(){
+    var box=$('#wrongBook'); if(!box)return;
+    if(!state.wrong.length){box.innerHTML='<p class="muted">还没有错题。到「闯关」里试一试吧！</p>';return;}
+    box.innerHTML='<ul>'+state.wrong.map(function(w){return '<li><b>'+w.q+'</b><br><span class="ok-t">正确答案：'+w.a+'</span>'+(w.exp?'<br><span class="muted">'+w.exp+'</span>':'')+'</li>'}).join('')+'</ul><button class="btn sec" id="clearWrong">清空错题本</button>';
+    var c=$('#clearWrong'); if(c)c.addEventListener('click',function(){state.wrong=[];save();renderWrong();toast('错题本已清空');});
+  }
+  var qd=$('#quizData'); if(qd){ try{ var raw=JSON.parse(qd.textContent); quiz(Array.isArray(raw)?{q:raw,medalName:'闯关小达人',medalDesc:'5 道题都答对了，这个单元的知识你掌握啦！'}:raw); }catch(e){ console.error(e); } }
+  renderWrong();
+  $$('[data-match]').forEach(mountMatch);
+  $$('[data-speak]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.speak,b.dataset.lang||'en-US')})});
+  var bw=$('#bestShow'); if(bw)bw.textContent=(state.best||0)+' 分';
+  if(window.self!==window.top){ document.body.classList.add('in-frame'); }
+  // ---------- pick lab (one question at a time) ----------
+  function mountPick(el){
+    var cfg=JSON.parse(el.dataset.pick), rounds=cfg.rounds, ri=0, right=0, wrong=0, lock=false;
+    function render(){
+      var q=rounds[ri];
+      el.innerHTML='<div class="pickbox"><div class="pick-prog">第 '+(ri+1)+' / '+rounds.length+' 关'+(cfg.title?' · '+cfg.title:'')+'</div><div class="pick-show">'+q.show+'</div>'+(q.ask?'<div class="q">'+q.ask+'</div>':'')+'<div class="pick-opts">'+q.opts.map(function(o,i){return '<button class="qopt" data-i="'+i+'">'+o+'</button>'}).join('')+'</div><div class="fb" data-fb></div></div>';
+      var fb=$('[data-fb]',el);
+      $$('.qopt',el).forEach(function(b){
+        b.addEventListener('click',function(){
+          if(lock)return; lock=true;
+          var i=+b.dataset.i;
+          $$('.qopt',el).forEach(function(x,k){x.disabled=true; if(k===q.a)x.classList.add('ok');});
+          if(i===q.a){ right++; b.classList.add('ok'); fb.textContent=q.ok||('答对了！'+(q.exp?' '+q.exp:'')); fb.className='fb ok'; }
+          else { wrong++; b.classList.add('bad'); fb.textContent=(q.exp?'再想想：'+q.exp:'再想一想～'); fb.className='fb bad'; }
+          setTimeout(function(){
+            lock=false;
+            if(ri<rounds.length-1){ ri++; render(); }
+            else {
+              var msg='闯关完成！答对 '+right+' 题，答错 '+wrong+' 题。';
+              el.innerHTML='<div class="pickbox pick-end"><div class="medal" style="font-size:56px">'+(wrong===0?'🏆':right>=rounds.length-2?'🎉':'🌱')+'</div><h3>'+msg+'</h3><p class="muted">'+(cfg.endNote||'')+'</p><button class="btn" id="pickAgain">再玩一次</button></div>';
+              var a=$('#pickAgain',el); if(a)a.addEventListener('click',function(){ri=0;right=0;wrong=0;render();});
+              if(wrong===0)confetti();
+            }
+          }, i===q.a?900:1700);
+        });
+      });
+    }
+    render();
+  }
+  $$('[data-pick]').forEach(mountPick);
+  window.K={$,$,speak:speak,confetti:confetti,shuffle:shuffle,toast:toast,state:state,save:save};
+})();
+</script>
+
+</body></html>
